@@ -1,10 +1,11 @@
 // Contenido del sitio. Todo texto, foto y relación se edita aquí.
 const empresa = {
-  nombre: 'EGA Service Chile', razon: 'EGAService SpA', desde: 2014,
-  lema: 'Comprometidos con tu continuidad operacional',
+  nombre: 'EGAService SpA', razon: 'EGAService SpA', desde: 2014,
+  lema: 'Somos parte de tu continuidad operacional',
+  propuesta: 'Integramos ingeniería, tecnología y servicios especializados para contribuir a la confiabilidad, disponibilidad y eficiencia de los procesos industriales, acompañando a nuestros clientes durante todo el ciclo de vida de sus activos.',
   correo: 'info@egaservice.cl', fono: '+56 2 2887 1184', wsp: '56962285016', wspTxt: '+56 9 6228 5016',
-  direccion: 'Canal La Punta 8770, Bodega 55', comuna: 'Renca', ciudad: 'Santiago de Chile',
-  linkedin: 'https://www.linkedin.com/company/egaservice/', dominio: 'https://egaservice.cl'
+  direccion: 'Canal La Punta 8770, Edificio 5, Bodega 55, WorkCenter Costanera', calle: 'Canal La Punta 8770', cp: '8661534', comuna: 'Renca', ciudad: 'Santiago de Chile',
+  linkedin: 'https://www.linkedin.com/company/egaservice/', instagram: 'https://www.instagram.com/egaservice.spa/', facebook: 'https://www.facebook.com/egaservice.spa', youtube: 'https://www.youtube.com/channel/UCQisA1LGehftOHbvxWSqjjg', dominio: 'https://egaservice.cl'
 };
 
 const servicios = [
@@ -13,7 +14,7 @@ const servicios = [
    seo:'Proyectos llave en mano de automatización y control en Chile',
    intro:'Entréganos el desafío completo: diseñamos, suministramos, integramos, montamos y ponemos en marcha. Tú coordinas con una sola contraparte y recibes el sistema funcionando y documentado.',
    inc:['Administración del proyecto','Ingeniería básica y de detalle','Suministro de equipos y materiales','Integración de tableros en taller propio','Montaje electromecánico','Pruebas FAT, CAT y SAT, comisionamiento y puesta en marcha','Capacitación y documentación as built'],
-   faq:[['¿Qué significa llave en mano?','Que EGAService asume el diseño, el suministro, el montaje y la puesta en marcha, y entrega el sistema operativo y documentado.'],['¿Cómo se controla el avance?','Trabajamos con carta Gantt en Microsoft Project o Primavera, con hitos de aprobación de ingeniería y de pruebas.']],
+   faq:[['¿Qué significa llave en mano?','Que EGAService SpA asume el diseño, el suministro, el montaje y la puesta en marcha, y entrega el sistema operativo y documentado.'],['¿Cómo se controla el avance?','Trabajamos con carta Gantt en Microsoft Project o Primavera, con hitos de aprobación de ingeniería y de pruebas.']],
    rel:['ingenieria-de-detalle','montaje-electromecanico','integracion-de-tableros'] },
  { slug:'ingenieria-de-detalle', n:'Ingeniería básica y de detalle', c:'Planos, arquitecturas y protocolos para ejecutar con menos retrabajo.',
    f:'plano-asbuilt', g:['plano-tableros','sala-control'],
@@ -40,7 +41,7 @@ const servicios = [
    f:'sala-control', g:['hmi-oleoducto','hmi-pozos','scada-3d','cmpc-pantalla'],
    seo:'Integrador SCADA en Chile: iFIX, históricos y reportes',
    intro:'Desarrollamos sistemas stand alone y cliente-servidor, con migraciones y redundancia. Diseñamos las pantallas de operación y configuramos alarmas e históricos.',
-   inc:['SCADA de procesos y SCADA eléctricos','Plataformas GE Digital (iFIX, CIMPLICITY) y ABB','Históricos y configuración de alarmas','Reportabilidad automática por correo y en línea','Diseño de HMI en terreno','Vistas 3D de proceso'],
+   inc:['SCADA de procesos y SCADA eléctricos','Plataformas GE Digital (iFIX, CIMPLICITY) y ABB','Historización con Proficy Historian','Configuración de alarmas','Reportabilidad automática por correo y en línea','Diseño de HMI en terreno','Vistas 3D de proceso'],
    faq:[['¿Qué se revisa en un mantenimiento SCADA?','Respaldos, documentación, criterios de alarmas, comunicaciones y dependencia de equipos o software obsoletos.']],
    rel:['sistemas-de-control','mantenimiento-y-servicio-tecnico','capacitacion'] },
  { slug:'instrumentacion-industrial', n:'Instrumentación industrial', c:'Mediciones en las que puedes confiar para decidir.',
@@ -55,6 +56,9 @@ const servicios = [
    seo:'Calibración de instrumentos de presión, temperatura y flujo',
    intro:'Comparamos tus instrumentos con equipos patrón, registramos cada diferencia y te entregamos el certificado.',
    inc:['Calibración y contrastación de presión','Calibración y contrastación de temperatura','Contrastación de flujo','Configuración de rangos y señales','Verificación según requisito','Certificados incluidos'],
+   bloques:[{ t:'Con qué calibramos', l:[['Equipos patrón Druck','DPI620 Genii, estación de presión PV62XG, generadores de lazo DPI705 y horno seco para temperatura, con trazabilidad al laboratorio de fábrica.'],['Configuradores de campo','Emerson 475 y Trex para trabajos en terreno.'],['Certificados e historial','Software 4Sight2, que guarda el historial de cada instrumento y facilita tus auditorías.'],['Flujo en banco','Contrastación de equipos de 1, 2 y 3 pulgadas, con retiro y reinstalación en campo. También verificamos en terreno con equipos ultrasónicos.']] },
+    { t:'Banco de calibración de caudal con Bigflow', p:'Junto a nuestro partner Bigflow contamos con un banco Master-Meter para calibrar caudalímetros.', l:[['Hasta 270 m³/h','Bomba de 30 HP regulada por variador de frecuencia.'],['Ciclo automático','Controlador parametrizado para distintos tipos de caudalímetros, con medición de presión y temperatura.'],['ISO 17025','El laboratorio cumple la totalidad de los requisitos de la norma.'],['Trazabilidad','Patrones con trazabilidad certificada al INTI.']] },
+    { t:'Venta de equipos de calibración', p:'Te ayudamos a elegir el equipo según tu necesidad e incluimos un curso presencial o en línea sobre su uso, con ejercicios prácticos.' }],
    faq:[['¿Qué diferencia hay entre configurar, verificar y calibrar?','Configurar es programar cómo opera el instrumento; verificar es comprobar que cumple lo especificado; calibrar es compararlo con un patrón y registrar las diferencias.']],
    rel:['instrumentacion-industrial','mantenimiento-y-servicio-tecnico','capacitacion'] },
  { slug:'montaje-electromecanico', n:'Montaje electromecánico', c:'Llevamos la ingeniería a terreno: cableado, instalación y pruebas.',
@@ -69,20 +73,27 @@ const servicios = [
    seo:'Servicio técnico y mantenimiento de sistemas de control',
    intro:'Cuando algo falla, o antes de que falle: atendemos en terreno sistemas de control, SCADA e instrumentación, por servicio puntual o por contrato.',
    inc:['Servicios spot','Contratos de mantenimiento','Asistencia en terreno','Revisión preventiva de SCADA y PLC','Respaldos y documentación de configuraciones','Diagnóstico de problemas de comunicación'],
+   bloques:[{ t:'Qué hacemos en una mantención preventiva', tipo:'lista', l:['Reunión inicial con el cliente','Inspección eléctrica, mecánica y de sistemas','Levantamiento de parámetros actuales','Respaldos actualizados','Mantenimiento y limpieza','Mediciones estáticas y dinámicas','Calibración y ajustes, si aplica','Revisión de actualizaciones de firmware','Verificación de las comunicaciones','Documentación del rendimiento','Informe con respaldos por equipo y propuestas de mejora'] },
+    { t:'Equipos que mantenemos', l:[['Variadores de frecuencia','Control Techniques (Nidec).'],['Instrumentación','Rosemount, Micro Motion, Endress+Hauser y Yokogawa.'],['PLC','General Electric 90/30, 90/70, RX3i y VersaMax.'],['UPS','Liebert y Chloride.'],['SCADA e históricos','iFIX, CIMPLICITY, Historian y Dream Report.']] }],
    faq:[],
    rel:['auditorias-de-redes-y-control','scada-y-hmi','calibracion-y-contrastacion'] },
- { slug:'auditorias-de-redes-y-control', n:'Auditorías de redes y sistemas de control', c:'Redes PROFIBUS y PROFINET y sistemas de control.',
+ { slug:'auditorias-de-redes-y-control', n:'Auditorías de redes y sistemas de control', c:'Redes industriales, sistemas de control, HMI y software.',
    f:'tablero-reles', g:['tablero-io','oleoducto-antes'],
    seo:'Auditoría de redes industriales PROFIBUS y PROFINET',
-   intro:'Auditamos sistemas de control y redes instrumentales PROFIBUS y PROFINET, y también las diseñamos, suministramos y comisionamos.',
-   inc:['Auditoría de redes PROFIBUS','Auditoría de redes PROFINET','Revisión de sistemas de control','Diseño, suministro y comisionamiento de redes'],
+   intro:'Detectamos condiciones que pueden afectar tu sistema de control antes de que comprometan la disponibilidad de la planta. Recibes un informe con hallazgos y un plan de acción, con tiempos y equipos por intervenir.',
+   inc:['Validación de redes','Auditoría de sistemas de control','Auditoría de HMI y software','Diseño, suministro y comisionamiento de redes','Revisión de versiones, firmware y compatibilidad','Plan de acción correctivo'],
+   bloques:[{ t:'Redes que auditamos', tipo:'lista', l:['MODBUS RTU / TCP','SRTP','PROFIBUS DP','PROFINET','FOUNDATION Fieldbus','HART','DNP 3.0'] },
+    { t:'En cada etapa de la red', l:[['Diseño','Arquitectura, topología y componentes.'],['Validación','Enrutamiento y longitud del cable, terminadores, cableado y puesta a tierra.'],['Calidad','Señal, retardo de propagación y voltaje de modo común.'],['Reparación','Búsqueda de fallas y corrección.']] }],
    faq:[],
    rel:['sistemas-de-control','mantenimiento-y-servicio-tecnico','ingenieria-de-detalle'] },
  { slug:'capacitacion', n:'Capacitación técnica', c:'Cursos a la medida para que tu equipo domine su sistema.',
    f:'fat-pruebas', g:['taller-pruebas','cmpc-sistema','equipo-certificado'],
    seo:'Cursos de SCADA iFIX y PLC para empresas en Chile',
    intro:'Capacitamos según el rol y los objetivos de tu equipo, para que entienda cómo funciona el sistema y no solo cómo configurar pantallas.',
-   inc:['Cursos de iFIX SCADA','Formación para ITO en proyectos de automatización','PLC y arquitectura de automatización','Buenas prácticas y documentación técnica','Inducción a personal de mantenimiento'],
+   inc:['Cursos regulares en nuestras dependencias','Cursos cerrados en tu planta','Formación para ITO en proyectos de automatización','Equipos demostrativos reales','Instructores capacitados en fábrica','Inducción a personal de mantenimiento'],
+   bloques:[{ t:'Cursos de campo', l:[['Proficy Machine Edition','Programación de controladores PACSystems, 90/70, 90/30, VersaMax, RX3i y CPE100/115.'],['Variadores Nidec (Control Techniques)','Teoría y configuración de accionamientos, sin conocimientos previos.'],['Rosemount Tank Gauging (Emerson)','Instalación, configuración y solución de problemas en sistemas 5900, con software WinOPI.']] },
+    { t:'Cursos de SCADA y HMI', l:[['HMI-SCADA iFIX Fundamentals','Desde la configuración del proyecto hasta la adquisición y visualización de datos.'],['HMI-SCADA CIMPLICITY Fundamentals','Nivel básico, con ejercicios prácticos de laboratorio.']] },
+    { t:'Cursos de gestión', l:[['Proficy Historian Fundamentals','Administración del servidor y desarrollo para el cliente.'],['Dream Report Fundamentals','Creación y administración de reportes propios.']] }],
    faq:[],
    rel:['scada-y-hmi','sistemas-de-control','mantenimiento-y-servicio-tecnico'] },
  { slug:'tecnologia-e-innovacion', n:'Tecnología e innovación', c:'Desarrollos a medida: telemetría, reportes automáticos y enlaces remotos.',
@@ -92,6 +103,38 @@ const servicios = [
    inc:['Telemetría y dataloggers','Reportabilidad a la DGA','Enlaces VPN vía Starlink','Integración de datos a históricos y PI System','Reportes automáticos por correo y en línea'],
    faq:[['¿Sirve para sitios sin red cableada?','Sí. Ya integramos un punto en la cordillera de los Andes mediante enlace satelital y VPN.']],
    rel:['scada-y-hmi','instrumentacion-industrial','sistemas-de-control'] },
+ { slug:'puesta-en-marcha-de-variadores', n:'Puesta en marcha de variadores', c:'Variadores de velocidad AC y DC, con protocolo de comisionamiento.',
+   f:'tablero-variador', g:['tablero-fuerza','tablero-contactores'],
+   seo:'Puesta en marcha de variadores de frecuencia en Chile',
+   intro:'Revisamos la instalación, parametrizamos el variador y lo probamos con el motor en carga. Recibes el protocolo de comisionamiento del equipo.',
+   inc:['Revisión del variador y su instalación','Puesta a tierra de equipo y motor','Señales de control y comunicación','Cables de fuerza y aislamiento de equipos','Sintonía y parametrización','Pruebas con motor desacoplado y en carga'],
+   bloques:[{ t:'Cuánto demora', p:'Horas de trabajo efectivo, sin contar traslados ni esperas. El horario es de lunes a viernes, de 09:00 a 18:00.', l:[['0,3 a 75 HP','6 horas de trabajo.'],['76 a 150 HP','8 horas de trabajo.'],['151 a 300 HP','16 horas de trabajo.']] },
+    { t:'Qué necesitamos para partir', tipo:'lista', l:['Modelo del variador','Lugar de instalación','Equipo que accionará','Contacto y requisitos de ingreso a planta'] }],
+   faq:[['¿Con qué marcas trabajan?','Principalmente Control Techniques (Nidec). También integramos Danfoss-Vacon.']],
+   rel:['mantenimiento-y-servicio-tecnico','integracion-de-tableros','capacitacion'] },
+ { slug:'reportes-con-dream-report', n:'Reportes con Dream Report', c:'Informes automáticos con los datos de tu planta.',
+   f:'cmpc-pantalla', g:['hmi-pozos','hmi-oleoducto'],
+   seo:'Dream Report en Chile: reportes industriales automáticos',
+   intro:'Dream Report reúne los datos de tus sistemas y genera informes en forma periódica, por eventos o a pedido. Lo instalamos desde cero o mejoramos el sistema que ya tienes.',
+   inc:['Auditoría y levantamiento de reportabilidad','Implementación desde cero','Configuración de pantallas y reportes','Pilotos en tu planta','Actualización de versiones','Capacitación formal en el software'],
+   bloques:[{ t:'Qué permite el software', l:[['Conexión','Más de 60 drivers para protocolos abiertos, propietarios y bases de datos.'],['Publicación','Distribución electrónica de informes y portal web integrado.'],['Paneles','Tableros dinámicos e interactivos para cada usuario.']] }],
+   faq:[], rel:['scada-y-hmi','tecnologia-e-innovacion','capacitacion'] },
+ { slug:'soporte-24-7', n:'Soporte en línea y telefónico 24/7', c:'Hotline técnica con especialistas certificados en fábrica.',
+   f:'sala-control', g:['tecnico-notebook','cmpc-pantalla'],
+   seo:'Soporte técnico industrial 24/7 en Chile',
+   intro:'Nuestra Hotline es tu primer punto de contacto ante una falla o emergencia. Un número único, con turnos rotativos de especialistas, te orienta por teléfono, correo o chat.',
+   inc:['Número único con turnos rotativos','Especialistas certificados en fábrica','Atención por teléfono, correo o chat','Conexión remota a tu planta, según el plan','Escalamiento a los centros de soporte de las marcas','Atención en español'],
+   bloques:[{ tipo:'planes', t:'Elige tu plan de soporte' }],
+   faq:[['¿Qué pasa si no se resuelve en la primera atención?','El caso se escala y puede derivarse a los centros de soporte de las marcas, con apertura de un número de caso.']],
+   rel:['mantenimiento-y-servicio-tecnico','ciclo-de-vida-de-activos','auditorias-de-redes-y-control'] },
+ { slug:'ciclo-de-vida-de-activos', n:'Ciclo de vida y obsolescencia', c:'Identifica qué equipos están obsoletos y planifica su reemplazo.',
+   f:'oleoducto-antes', g:['oleoducto-nuevo','codelco-antes','codelco-despues'],
+   seo:'Análisis de obsolescencia y ciclo de vida de activos',
+   intro:'Muchas plantas operan con equipos que ya no tienen repuestos ni soporte. Identificamos la obsolescencia y proponemos migraciones paulatinas para reducir el riesgo.',
+   inc:['Levantamiento de la base instalada','Análisis de obsolescencia con datos de fábrica','Mapa de criticidad','Calendario de migraciones','Soporte a productos descontinuados del acuerdo','Acuerdos de 3 a 5 años'],
+   bloques:[{ t:'Qué ganas', l:[['Menos tiempo improductivo','Asistencia técnica remota para los productos descontinuados que estén en el acuerdo.'],['Inversión planificada','Más plazo para programar el capital y la migración de tecnologías.'],['Menos stock de repuestos','Los equipos migrados quedan como respaldo de los que siguen en uso.']] },
+    { t:'Qué equipos cubre', tipo:'lista', l:['Variadores de velocidad AC y DC','Instrumentación','Software y hardware','HMI y SCADA'] }],
+   faq:[], rel:['sistemas-de-control','auditorias-de-redes-y-control','proyectos-llave-en-mano'] },
 ];
 
 const unidades = [
@@ -101,8 +144,8 @@ const unidades = [
    intro:'Tableros de fuerza y UPS, variadores y SCADA eléctrico, integrados por nuestro equipo y probados antes de llegar a tu planta.',
    lineas:[
     {slug:'tableros-de-fuerza',n:'Tableros de fuerza',f:'tablero-fuerza',t:'Distribución de energía armada y probada en taller antes de llegar a tu planta.',p:['Ingeniería y planos','Armado y cableado','Pruebas en taller','Montaje y puesta en servicio'],caso:'pilas-de-lixiviacion',srv:'integracion-de-tableros'},
-    {slug:'respaldo-ups',n:'Tableros de UPS y respaldo',f:'tablero-abierto',t:'Respaldo de energía en tableros UPS integrados por nuestro equipo.',p:['Tableros de UPS','Armado y cableado','Pruebas FAT/CAT'],srv:'integracion-de-tableros'},
-    {slug:'variadores-y-accionamientos',n:'Variadores y accionamientos',f:'tablero-variador',t:'Domina tus motores con variadores y servos Control Techniques y Danfoss-Vacon.',p:['Accionamientos en baja tensión','Variadores de frecuencia y servos','Control Techniques y Danfoss-Vacon'],srv:'proyectos-llave-en-mano'},
+    {slug:'respaldo-ups',n:'Tableros de UPS y respaldo',f:'tablero-abierto',t:'Respaldo de energía en tableros UPS integrados por nuestro equipo.',p:['Tableros de UPS','Armado y cableado','Pruebas FAT/CAT','Mantención de UPS Liebert y Chloride'],srv:'integracion-de-tableros'},
+    {slug:'variadores-y-accionamientos',n:'Variadores y accionamientos',f:'tablero-variador',t:'Domina tus motores con variadores y servos Control Techniques y Danfoss-Vacon.',p:['Accionamientos en baja tensión','Variadores de frecuencia y servos','Control Techniques y Danfoss-Vacon','Puesta en marcha AC y DC'],srv:'puesta-en-marcha-de-variadores'},
     {slug:'scada-electrico',n:'SCADA eléctrico',f:'oleoducto-sala',t:'Tu sistema eléctrico a la vista, sobre plataformas GE Digital y ABB.',p:['SCADA eléctrico','Históricos y alarmas','Reportes'],srv:'scada-y-hmi'},
    ]},
  { slug:'instrumentacion', n:'Instrumentación', largo:'Instrumentación industrial y medición', f:'wireless-transmisores', tag:'Campo',
@@ -124,7 +167,7 @@ const unidades = [
     {slug:'plc-y-hmi',n:'PLC y HMI',f:'oleoducto-hmi',t:'Programa, respalda y moderniza tu control, incluidas plataformas obsoletas.',p:['Programación y configuración','CPU redundantes','Migración de plataformas','Pruebas FAT y SAT'],caso:'oleoducto-trasandino',srv:'sistemas-de-control'},
     {slug:'scada-e-historicos',n:'SCADA e históricos',f:'hmi-pozos',t:'Alarmas, históricos y reportes para decidir a tiempo.',p:['Sistemas cliente-servidor','Históricos','Alarmas','Reportes automáticos'],caso:'scada-trasnacional',srv:'scada-y-hmi'},
     {slug:'monitoreo-de-condiciones',n:'Monitoreo de condiciones',f:'cmpc-generador',t:'Protege tus equipos rotativos con monitoreo de vibraciones Bently Nevada.',p:['Migración de sistemas 3300 a 3500','Integración en tableros existentes','Configuración y puesta en marcha','Personal capacitado en fábrica'],caso:'monitoreo-cmpc',srv:'proyectos-llave-en-mano'},
-    {slug:'redes-industriales',n:'Redes industriales',f:'tablero-io',t:'Redes PROFIBUS y PROFINET diseñadas, comisionadas y auditadas.',p:['Diseño de arquitectura','Suministro e instalación','Comisionamiento','Auditoría'],srv:'auditorias-de-redes-y-control'},
+    {slug:'redes-industriales',n:'Redes industriales',f:'tablero-io',t:'Redes PROFIBUS, PROFINET, FOUNDATION Fieldbus, HART, MODBUS y DNP 3.0.',p:['Diseño de arquitectura','Suministro e instalación','Comisionamiento','Auditoría'],srv:'auditorias-de-redes-y-control'},
     {slug:'reportabilidad-dga',n:'Reportabilidad a la DGA',f:'dga-gabinete',t:'Deja las planillas: medición, datalogger y envío a la DGA.',p:['Instrumentación de nivel y caudal','Datalogger','Almacenamiento de datos','Transmisión a la DGA'],caso:'reportabilidad-dga',srv:'tecnologia-e-innovacion'},
     {slug:'comunicacion-remota',n:'Comunicación remota',f:'starlink-sitio',t:'Lee tus sitios aislados desde la planta con enlaces VPN satelitales.',p:['Enlace VPN con Starlink','Lectura Modbus hacia SCADA','Transmisor de presión y PLC en sitio','Puesta en servicio'],caso:'comunicacion-remota-starlink',srv:'tecnologia-e-innovacion'},
    ]},
@@ -156,11 +199,11 @@ const casos = [
    reto:'Integrar al SCADA un punto aislado en la cordillera.',
    hecho:['Enlace VPN mediante Starlink','Lectura de registros Modbus desde SCADA','Integración de transmisor de presión y PLC'],
    g:['starlink-antena'], srv:'tecnologia-e-innovacion' },
- { slug:'radares-aeropuerto-santiago', n:'Radares de alta precisión en el Aeropuerto de Santiago', cli:'Aeropuerto de Santiago', s:'Combustibles', f:'',
+ { slug:'radares-aeropuerto-santiago', n:'Radares de alta precisión en el Aeropuerto de Santiago', cli:'Aeropuerto de Santiago', s:'Combustibles', f:'radar-estanque', chica:1,
    r:'Cinco radares de nivel 5900S puestos en marcha, con precisión de ±0,5 mm.',
    reto:'Upgrade de radares de alta precisión para la medición másica de estanques.',
    hecho:['Puesta en marcha de 5 radares 5900S con sensor de temperatura multipunto','Configuración de software de inventario Tank Master'],
-   g:[], srv:'instrumentacion-industrial' },
+   g:['radar-esquema'], srv:'instrumentacion-industrial' },
  { slug:'instrumentacion-wireless-hart', n:'Instrumentación Wireless HART integrada a SCADA', cli:'Instrumentación de campo', s:'Instrumentación', f:'wireless-transmisores',
    r:'Nuevos puntos de medición integrados a HMI, SCADA iFIX y PI System.',
    reto:'Sumar variables de proceso distribuidas en terreno.',
@@ -181,22 +224,32 @@ const casos = [
    reto:'Proyecto de sistema de control para pilas de lixiviación.',
    hecho:['Tablero de control','Instalación en terreno'],
    g:['lixiviacion-tablero'], srv:'integracion-de-tableros' },
+ { slug:'toma-de-muestra-de-crudo', n:'Sistema de toma de muestra de crudo', s:'Petróleo y gas', f:'toma-muestra',
+   r:'Gabinete de toma de muestra de crudo instalado en terreno.',
+   reto:'Contar con un sistema de toma de muestra de crudo en la línea.',
+   hecho:['Sistema de toma de muestra de crudo','Gabinete instalado en terreno'],
+   g:[], srv:'instrumentacion-industrial' },
+ { slug:'ingenieria-suministro-y-montaje', n:'Ingeniería, suministro, montaje y puesta en marcha', s:'Proyectos', f:'montaje-cruce',
+   r:'Proyecto ejecutado de principio a fin: ingeniería, suministro, montaje y puesta en marcha.',
+   reto:'Ejecutar el proyecto completo, desde la ingeniería hasta la puesta en marcha.',
+   hecho:['Ingeniería','Suministro','Montaje','Puesta en marcha'],
+   g:[], srv:'montaje-electromecanico' },
 ];
 
 const noticias = [
- { slug:'tablero-de-comunicaciones-gran-mineria', t:'Integración de un tablero de comunicaciones para la gran minería', cat:'Taller', fecha:'2026-12-12', f:'tablero-abierto',
+ { slug:'tablero-de-comunicaciones-gran-mineria', t:'Integración de un tablero de comunicaciones para la gran minería', cat:'Novedades', fecha:'2026-12-12', f:'tablero-abierto',
    r:'Nuestro equipo de taller trabaja en la integración de un tablero de comunicaciones para clientes mineros.',
-   body:['En EGAService seguimos desarrollando soluciones de automatización y control industrial para los desafíos de la gran minería.','En esta oportunidad, nuestro equipo de taller trabaja en la integración de un tablero de comunicaciones, donde la precisión, la calidad y el conocimiento técnico son fundamentales para contribuir a la confiabilidad y continuidad operacional de nuestros clientes.','Detrás de cada solución hay un equipo comprometido con la excelencia.'], srv:'integracion-de-tableros' },
- { slug:'configurar-verificar-calibrar', t:'Configurar, verificar o calibrar: qué pedir para un transmisor', cat:'Instrumentación', fecha:'2026-12-04', f:'calibracion-terreno',
+   body:['En EGAService SpA seguimos desarrollando soluciones de automatización y control industrial para los desafíos de la gran minería.','En esta oportunidad, nuestro equipo de taller trabaja en la integración de un tablero de comunicaciones, donde la precisión, la calidad y el conocimiento técnico son fundamentales para contribuir a la confiabilidad y continuidad operacional de nuestros clientes.','Detrás de cada solución hay un equipo comprometido con la excelencia.'], srv:'integracion-de-tableros' },
+ { slug:'configurar-verificar-calibrar', t:'Configurar, verificar o calibrar: qué pedir para un transmisor', cat:'Artículos técnicos', fecha:'2026-12-04', f:'calibracion-terreno',
    r:'Cuando en planta piden calibrar un transmisor, conviene precisar qué se necesita.',
    body:['Cuando en planta nos piden calibrar un transmisor, conviene precisar qué se necesita: programar el rango, comprobar un requisito o comparar la medición con un patrón.','Configurar es programar cómo debe operar el instrumento. Por ejemplo, asignar 4 mA a 0 bar y 20 mA a 10 bar.','Verificar es comprobar que cumple lo especificado, desde el rango y las unidades hasta la tolerancia de error, según el requisito que se evalúe.','Calibrar es comparar la indicación del instrumento con los valores de un equipo patrón y registrar las diferencias en los puntos evaluados.','Apoyamos a los equipos de planta en la configuración, verificación y calibración de instrumentación industrial multimarca.'], srv:'calibracion-y-contrastacion' },
- { slug:'cuando-revisaste-tu-scada', t:'¿Cuándo fue la última vez que revisaste tu SCADA?', cat:'SCADA', fecha:'2026-11-27', f:'sala-control',
+ { slug:'cuando-revisaste-tu-scada', t:'¿Cuándo fue la última vez que revisaste tu SCADA?', cat:'Artículos técnicos', fecha:'2026-11-27', f:'sala-control',
    r:'Una señal congelada o una alarma que no se activa se pueden detectar antes de que afecten la operación.',
    body:['Una señal congelada, una alarma que no se activa o un respaldo que no se puede restaurar son problemas que una revisión planificada puede detectar antes de que afecten la operación.','Conviene revisar respaldos, comunicaciones, criterios de alarma y documentación, especialmente después de modernizar un sistema de control.'], srv:'scada-y-hmi' },
- { slug:'curso-ifix-scada-para-ito', t:'Curso personalizado de iFIX SCADA para ITO', cat:'Capacitación', fecha:'2026-02-24', f:'fat-pruebas',
+ { slug:'curso-ifix-scada-para-ito', t:'Curso personalizado de iFIX SCADA para ITO', cat:'Capacitaciones', fecha:'2026-02-24', f:'fat-pruebas',
    r:'Formación técnica para supervisar proyectos de automatización.',
    body:['Entre el 19 y 20 de febrero realizamos una capacitación personalizada de iFIX SCADA, enfocada en los conceptos fundamentales para que un ingeniero pueda desempeñar el rol de ITO en proyectos de automatización.','Revisamos arquitectura de sistemas SCADA, requisitos de implementación, configuraciones críticas, buenas prácticas, documentación técnica y recomendaciones de supervisión.','El objetivo fue comprender el funcionamiento interno del sistema, su estructura, dependencias y criterios técnicos para una correcta implementación.'], srv:'capacitacion' },
- { slug:'errores-comunes-en-sistemas-scada', t:'Errores comunes en sistemas SCADA que vemos en terreno', cat:'SCADA', fecha:'2026-02-03', f:'hmi-pozos',
+ { slug:'errores-comunes-en-sistemas-scada', t:'Errores comunes en sistemas SCADA que vemos en terreno', cat:'Artículos técnicos', fecha:'2026-02-03', f:'hmi-pozos',
    r:'Respaldos desactualizados, alarmas sin criterio y configuraciones sin documentar.',
    body:['En visitas técnicas y mantenimientos encontramos situaciones que se repiten en distintas industrias.','Sistemas SCADA sin respaldos actualizados, configuraciones heredadas sin documentación, alarmas mal ajustadas o sin criterios claros, problemas de comunicación que se arrastran por años y dependencia excesiva de equipos o software obsoletos.','La mayoría de estos problemas no aparecen de un día para otro: se acumulan por falta de revisión preventiva. Un mantenimiento SCADA bien ejecutado reduce riesgos operativos, mejora la confiabilidad y da visibilidad real del proceso.'], srv:'mantenimiento-y-servicio-tecnico' },
 ];
@@ -208,12 +261,92 @@ const clientes = {
  'Zona austral':['ENAP Magallanes','Methanex'],
 };
 
-const marcas = [['abb','ABB'],['siemens','Siemens'],['schneider','Schneider Electric'],['rockwell','Rockwell Automation'],['emerson','Emerson'],['phoenix','Phoenix Contact'],['bently','Bently Nevada'],['cisco','Cisco'],['flexim','Flexim'],['rosemount','Rosemount'],['micromotion','Micro Motion'],['endress','Endress+Hauser'],['yokogawa','Yokogawa']];
-
 const certificaciones = [
  ['ISO 9001:2015','Gestión de calidad certificada por Bureau Veritas.'],
  ['ISO 14001:2015','Gestión ambiental certificada por Bureau Veritas.'],
  ['SICEP categoría A','Calificación de proveedores de la Asociación de Industriales de Antofagasta.'],
 ];
 
-module.exports = { empresa, servicios, unidades, casos, noticias, clientes, marcas, certificaciones };
+// Las cuatro líneas de negocio (correo de EGA, diciembre 2026). Ordenan el menú, la portada y las rutas.
+// sv: servicios · un: especialidades técnicas (unidades) · casos: casos que se muestran en la línea
+const negocios = [
+ { slug:'compresores', n:'Soluciones Atlas Copco', s:'Atlas Copco', i:'wind', f:'ac-sala', m:'ac-sala-m', p:'50% 60%', pm:'60% 40%', alt:'Compresores de aire Atlas Copco en una sala de compresores',
+   t:'Equipos, repuestos y servicio', c:'Equipos, tratamiento de aire comprimido, generación de gases, redes AIRnet, repuestos y servicios.',
+   puntos:['Compresores y sopladores','Tratamiento de aire comprimido','Generación de gases','Redes de aire AIRnet','Repuestos y servicio'], sv:[], un:[], casos:[] },
+ { slug:'ingenieria-y-proyectos', n:'Ingeniería y proyectos', s:'Ingeniería y proyectos', i:'drafting-compass', f:'sala-control', m:'oleoducto-hmi', p:'50% 60%', pm:'60% 30%', alt:'Sala de control industrial con sistema SCADA',
+   t:'Proyectos llave en mano', c:'Proyectos llave en mano, desde la ingeniería hasta la puesta en marcha.',
+   seo:'Ingeniería y proyectos de automatización industrial',
+   intro:'Desarrollamos proyectos completos de automatización, control y electricidad. Un mismo equipo se hace cargo de la ingeniería, el suministro, la integración en taller, el montaje y la puesta en marcha.',
+   puntos:['Proyectos llave en mano','Automatización y control','SCADA, históricos y reportes','Sistemas eléctricos y tableros','Redes industriales y digitalización'],
+   inc:['Administración del proyecto','Ingeniería básica y de detalle','Suministro de equipos y materiales','Integración de tableros en taller propio','Montaje electromecánico','Pruebas FAT, CAT y SAT','Comisionamiento y puesta en marcha','Capacitación y documentación as built'],
+   sv:['proyectos-llave-en-mano','ingenieria-de-detalle','integracion-de-tableros','montaje-electromecanico','sistemas-de-control','scada-y-hmi','reportes-con-dream-report','tecnologia-e-innovacion'], un:['control-y-scada','sistemas-electricos'],
+   casos:['oleoducto-trasandino','modernizacion-codelco','monitoreo-cmpc','comunicacion-remota-starlink','reportabilidad-dga','scada-trasnacional','pilas-de-lixiviacion','ingenieria-suministro-y-montaje'] },
+ { slug:'servicios-especializados', n:'Servicios especializados', s:'Servicios especializados', i:'wrench', f:'terreno-caudal', m:'calibracion-terreno', p:'60% 30%', pm:'60% 30%', alt:'Técnico de EGAService SpA revisando instrumentos en una planta',
+   t:'Diagnóstico y calibración', c:'Diagnóstico, mantenimiento preventivo y correctivo, calibración y soporte técnico multimarca.',
+   seo:'Servicios de mantenimiento, calibración y diagnóstico',
+   intro:'Atendemos en terreno tus instrumentos, sistemas de control, redes y SCADA, con soporte para equipos de distintos fabricantes.',
+   puntos:['Diagnóstico y asistencia en terreno','Mantenimiento preventivo y correctivo','Calibración con certificado','Instrumentación industrial','Auditorías y capacitación'],
+   inc:['Diagnóstico de fallas y comunicaciones','Mantenimiento preventivo','Mantenimiento correctivo','Calibración y contrastación con certificado','Auditoría de redes y sistemas de control','Soporte técnico multimarca'],
+   sv:['mantenimiento-y-servicio-tecnico','calibracion-y-contrastacion','instrumentacion-industrial','puesta-en-marcha-de-variadores','auditorias-de-redes-y-control','capacitacion'], un:['instrumentacion'],
+   casos:['instrumentacion-wireless-hart','radares-aeropuerto-santiago','flujometros-coriolis','toma-de-muestra-de-crudo'] },
+ { slug:'contratos-de-mantenimiento-y-soporte', n:'Contratos de mantenimiento y soporte', s:'Contratos y soporte', i:'file-check', f:'oleoducto-sala', m:'tecnico-notebook', p:'40% 50%', pm:'50% 30%', alt:'Gabinetes de control del Oleoducto Trasandino',
+   t:'Acompañamiento permanente', c:'Acompañamiento permanente, mantenimiento programado y gestión del ciclo de vida de tus activos.',
+   seo:'Contratos de mantenimiento y soporte industrial',
+   intro:'Puedes tomar cada contrato por separado o combinarlos a la medida de tu planta. Hacemos un levantamiento, nos coordinamos contigo y cotizamos el nivel de servicio que necesitas.',
+   puntos:['Mantenimiento preventivo y correctivo','Auditorías y visitas a planta','Atención de emergencias','Soporte en línea 24/7','Gestión del ciclo de vida'],
+   inc:['Acompañamiento permanente','Mantenimiento programado','Gestión del ciclo de vida de los activos','Especialistas certificados en fábrica','Contratos por separado o combinados','Levantamiento previo en tu planta'],
+   sv:['soporte-24-7','ciclo-de-vida-de-activos','mantenimiento-y-servicio-tecnico','calibracion-y-contrastacion','auditorias-de-redes-y-control','capacitacion'], un:[], casos:[] },
+];
+
+// Pilares pedidos por EGA. El texto se apoya solo en lo que ya consta en sus servicios.
+const pilares = [
+ ['refresh-cw','Continuidad operacional','Planificamos cada intervención antes de entrar a terreno, para que tu planta siga produciendo.'],
+ ['shield-check','Confiabilidad','Probamos en taller antes de instalar y entregamos el sistema documentado.'],
+ ['gauge','Eficiencia operacional','Mediciones, alarmas y reportes para decidir a tiempo, y aire comprimido según lo que pide tu proceso.'],
+ ['settings-2','Especialización técnica y soporte multimarca','Personal capacitado en fábrica y experiencia con equipos de distintos fabricantes.'],
+ ['circuit-board','Capacidad integral','Ingeniería, suministro, integración, montaje y puesta en marcha con un solo responsable.'],
+ ['users','Cercanía y compromiso con nuestros clientes','Te acompañamos desde el levantamiento hasta la inducción de tu personal.'],
+];
+
+// Contratos. Fuente: carta de presentación 2023 y tabla de niveles del sitio actual de EGA.
+const contratos = {
+ niveles: ['Light','Soft','Estándar','Enterprise','Premier'],
+ // [icono, nombre, para qué, alcance, niveles que lo incluyen]
+ tipos: [
+  ['clipboard-check','Mantenimiento preventivo','Previene fallas y paradas no programadas, con actividades calendarizadas junto a tu equipo de mantención.',['Visitas programadas','Servicio en paradas de planta','Cronograma y control de ejecución','Informe del estado de los equipos'],[0,1,1,1,1]],
+  ['wrench','Mantenimiento correctivo','Resuelve fallas cuando ocurren. Recomendado para equipos no críticos o con respaldo.',['Diagnóstico de la falla','Reparación en planta o en laboratorio de EGAService SpA','Puesta en marcha','Informe con análisis'],[1,0,0,0,1]],
+  ['search-check','Auditorías o visitas a planta','Mide y analiza tus sistemas en operación para encontrar puntos de falla y mejoras.',['Visitas programadas o vía remota','Sistemas y equipos en operación','Mediciones en línea','Recomendaciones de mejora'],[0,0,1,1,1]],
+  ['siren','Atención de emergencias','Personal calificado para atender emergencias en planta, los 7 días, las 24 horas, los 365 días del año.',['Soporte en sitio','Respuesta antes de 24 horas','Cantidad de visitas fijas','Gestión de pases de ingreso'],[0,1,1,1,1]],
+  ['headset','Soporte en línea y telefónico 24/7','Apoyo en tiempo real, con un número dedicado atendido por especialistas de turno.',['Hotline','Conexión remota','Resolución de problemas','Atención en español'],[1,1,1,1,1]],
+  ['graduation-cap','Capacitación','Un programa anual de cursos para el personal de planta, en tu sitio o en nuestras oficinas.',['Cursos a medida o estándar','Relatores certificados en fábrica','Material y equipos demostrativos','Calendario semestral'],[0,0,1,1,1]],
+ ],
+ // [nombre, para quién, incluye, horario]
+ planes: [
+  ['EGASoft','Tu proceso no es crítico, pero necesitas soporte en horario de oficina.',['Soporte telefónico','Casos ilimitados'],'Lunes a viernes, 09:00 a 18:00'],
+  ['EGAPlus','Tu proceso es crítico, pero no opera las 24 horas o puedes esperar por soporte.',['Soporte telefónico','Casos ilimitados','Soporte en línea con software de monitoreo'],'Lunes a viernes, 09:00 a 18:00'],
+  ['EGAPremier','Tu proceso es complejo o crítico y necesitas un experto de inmediato.',['Soporte telefónico prioritario','Casos ilimitados','Soporte en línea con software de monitoreo','Administración en línea','Seguimiento proactivo de casos'],'24/7, los 365 días'],
+ ]
+};
+
+// Alianzas con relación formal declarada por EGA (sitio actual, carta 2023 y presentación 2026).
+// cat: categoría bajo el logo.
+// Las demás marcas no van: el correo pide mostrar solo fabricantes con relación formal.
+const alianzas = [
+ { n:'Atlas Copco', cat:'Distribuidor Autorizado', logo:'marca-atlas/distribuidor-vertical.webp', w:640, h:425, enLogo:true, t:'Compresores, tratamiento del aire, gases, redes AIRnet, repuestos y servicio.', url:'compresores.html' },
+ { n:'GE Vernova', cat:'Solution Provider', logo:'alianzas/ge.webp', w:498, h:496, t:'Software industrial GE Digital: iFIX, CIMPLICITY y Proficy Historian.', url:'soluciones/scada-y-hmi.html' },
+ { n:'Emerson', cat:'Integrador Certificado', logo:'alianzas/emerson.webp', w:700, h:307, t:'System Integrator de la línea Industrial Automation & Control.', url:'soluciones/sistemas-de-control.html' },
+ { n:'Phoenix Contact', cat:'Integrador Certificado', logo:'alianzas/phoenix-contact.webp', w:700, h:172, t:'System Integrator Qualified Partner en Chile.', url:'soluciones/sistemas-de-control.html' },
+ { n:'Schneider Electric', cat:'Partner', logo:'alianzas/schneider-alliance.webp', w:700, h:447, t:'Alliance Partner, nivel Registered. Migración de sistemas Modicon a M580.', url:'casos/oleoducto-trasandino.html' },
+ { n:'Bigflow', cat:'Partner', logo:'alianzas/bigflow.webp', w:441, h:258, t:'Banco de calibración de caudalímetros Master-Meter.', url:'soluciones/calibracion-y-contrastacion.html' },
+];
+
+// Fuente: "Nuestro equipo de profesionales" del sitio actual de EGA
+const equipo = [
+ ['equipo-luis','Luis M. Gallardo Marusich','Gerencia general','Ingeniería Civil en Electricidad, Universidad de Magallanes. MBA, Pontificia Universidad Católica.'],
+ ['equipo-piero','Piero Quiroz','Gerencia técnica y comercial','Ingeniería de Ejecución en Electricidad, Universidad de Santiago de Chile. Ingeniería Civil Industrial, Universidad Central.'],
+ ['equipo-gabriela','Gabriela Laine','Gerencia de finanzas y administración','Licenciatura en Contaduría Pública, Universidad Nacional Experimental de los Llanos Centrales Rómulo Gallegos, Venezuela.'],
+];
+
+const industrias = [['droplets','Gas y petróleo'],['zap','Generación'],['hard-hat','Minería'],['flask-conical','Química'],['package','Pulpa y papel'],['utensils','Alimentos'],['factory','Manufactura']];
+
+module.exports = { negocios, pilares, alianzas, contratos, equipo, industrias, empresa, servicios, unidades, casos, noticias, clientes, certificaciones };

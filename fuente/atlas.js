@@ -1,5 +1,6 @@
-// Líneas y servicios Atlas Copco SEGÚN EL ACUERDO DE DISTRIBUCIÓN (recibido el 14-12-2026).
-// No sumar productos ni servicios que no estén en ese documento. Enlaces a atlascopco.com solo como texto (ENLACE); la información y la cotización quedan en el sitio de EGA.
+// Líneas y servicios Atlas Copco. Grupos 0 y 1: aire comprimido y postventa.
+// Grupos 2 y 3: generación de gases. La cotización queda siempre en este sitio.
+// Sin enlaces a atlascopco.com: la información y la cotización quedan en el sitio de EGA.
 // Fotos: galería oficial. REMOTA[slug] tiene prioridad; si no existe, se usa fuente/assets/atlas/<slug>.webp
 const G = 'https://atlascopco.scene7.com/is/image/atlascopco/';
 const q = '?wid=1400&fit=constrain&fmt=webp&qlt=82';
@@ -15,7 +16,7 @@ const REMOTA = {
  'repuestos-edmac-uni': G+'601696'+q,
 };
 
-const grupos = ['Compresores y sopladores', 'Tratamiento del aire y enfriamiento'];
+const grupos = ['Compresores y sopladores', 'Tratamiento del aire y enfriamiento', 'Generación de gases: nitrógeno', 'Generación de gases: oxígeno'];
 
 const lineas = [
  { slug:'compresores-de-tornillo', g:0, n:'Compresores de tornillo lubricados',
@@ -54,6 +55,63 @@ const lineas = [
    c:'TCX 4-90A y TCA 55-215.',
    intro:'Los chillers mantienen la temperatura del agua que refrigera equipos y procesos.',
    tipos:['TCX 4-90A','TCA 55-215'] },
+ // Generación de gases. Fuente: páginas y folletos de atlascopco.com/es-cl (ver FUENTES.md)
+ { slug:"generador-nitrogeno-ngp-plus", g:2, n:"Generador de nitrógeno NGP+",
+   c:"Tecnología PSA de alta eficiencia, de 2 a 2.870 Nm³/h.",
+   intro:"El NGP+ produce nitrógeno en tu planta, de forma automática, con adsorción por cambio de presión (PSA). Ajusta el consumo de aire al nitrógeno que necesitas.",
+   tipos:["NGP 8-130+","NGP 160-360+","NGP 450-2800+"] },
+ { slug:"generador-nitrogeno-ngp", g:2, n:"Generador de nitrógeno NGP",
+   c:"Tecnología PSA, de 2 a 2.650 Nm³/h.",
+   intro:"El NGP genera nitrógeno industrial en el lugar, con adsorción por cambio de presión (PSA). Se entrega listo para usar: solo necesita aire comprimido.",
+   tipos:["NGP 10-115"] },
+ { slug:"generador-nitrogeno-ngps", g:2, n:"Generador de nitrógeno NGPs 2-9",
+   c:"PSA compacto para caudales bajos.",
+   intro:"El NGPs es el generador PSA más pequeño de Atlas Copco. Está pensado para consumos bajos, desde un cilindro de nitrógeno por semana.",
+   tipos:["NGPs 2","NGPs 3","NGPs 4","NGPs 5","NGPs 7","NGPs 9"] },
+ { slug:"generador-nitrogeno-ngm-plus", g:2, n:"Generador de nitrógeno NGM+ 7-70",
+   c:"Tecnología de membrana, compacto y silencioso.",
+   intro:"El NGM+ separa el nitrógeno del aire comprimido con membranas. Es compacto, silencioso y no necesita calentador para llegar a su capacidad máxima.",
+   tipos:["NGM 7+","NGM 14+","NGM 21+","NGM 28+","NGM 35+","NGM 42+","NGM 49+","NGM 56+","NGM 63+","NGM 70+"] },
+ { slug:"generador-nitrogeno-ngms", g:2, n:"Generador de nitrógeno NGMs 1-3",
+   c:"Membrana para caudales bajos en el punto de uso.",
+   intro:"El NGMs es un generador de membrana listo para conectar, con la filtración integrada en un gabinete cerrado.",
+   tipos:["NGMs 1","NGMs 2","NGMs 3"] },
+ { slug:"nitrogeno-corte-laser", g:2, n:"Nitrógeno para corte láser, gama LC",
+   c:"Generación, mezcla y filtración de gas para corte láser.",
+   intro:"La gama LC reúne tres soluciones para corte láser: producir nitrógeno a alta presión, mezclarlo con oxígeno y filtrar el gas antes del cabezal.",
+   tipos:["LC N2 13-50","LC MIX","LC GUARD"] },
+ { slug:"skid-nitrogeno-alta-presion", g:2, n:"Skid de nitrógeno de alta presión",
+   c:"Sistema completo, en versiones de 40 y 300 bar.",
+   intro:"Un solo skid con compresor, generador de nitrógeno, booster, secadores, filtros y depósitos. Llega armado y listo para usar.",
+   tipos:["Versión 40 bar","Versión 300 bar"] },
+ { slug:"nitrogeno-alimentos-y-bebidas", g:2, n:"Nitrógeno para alimentos y bebidas",
+   c:"Skids con nitrógeno de calidad alimentaria.",
+   intro:"Sistemas todo en uno que generan nitrógeno de calidad alimentaria. Hay versiones para cervecerías, viñas, café y envasado en atmósfera modificada.",
+   tipos:["FB N2","BREW N2","VIN N2","CR N2","MAP N2"] },
+ { slug:"skid-nitrogeno-nph", g:2, n:"Skid de nitrógeno NPH 20-90",
+   c:"Nitrógeno al 99,999 % con generación en dos etapas.",
+   intro:"Reúne compresor GA VSD, generador NGP+ y purificador NPH en un solo skid, para aplicaciones de alto caudal y alta pureza.",
+   tipos:["NPH 20-90","Versión 300 bar"] },
+ { slug:"purificador-nitrogeno-nph", g:2, n:"Purificador de nitrógeno NPH 20-400",
+   c:"Eleva la pureza hasta 99,9999 %.",
+   intro:"El NPH trabaja junto a un generador: usa una pequeña cantidad de hidrógeno para retirar el oxígeno que queda en el nitrógeno.",
+   tipos:["NPH 20-400"] },
+ { slug:"generador-oxigeno-ogp-plus", g:3, n:"Generador de oxígeno OGP+ 3-30",
+   c:"Tecnología PSA compacta, con control avanzado.",
+   intro:"El OGP+ produce oxígeno en tu planta con la pureza que elijas, desde una pantalla táctil.",
+   tipos:["OGP 3+","OGP 6+","OGP 9+","OGP 12+","OGP 15+","OGP 18+","OGP 24+","OGP 30+"] },
+ { slug:"generador-oxigeno-ogp", g:3, n:"Generador de oxígeno OGP 2-360",
+   c:"Tecnología PSA para servicio continuo.",
+   intro:"El OGP separa el oxígeno del aire comprimido con adsorción por cambio de presión. Está diseñado para servicio continuo.",
+   tipos:["OGP 2-360"] },
+ { slug:"generador-oxigeno-ogv-plus", g:3, n:"Generador de oxígeno OGV+",
+   c:"Tecnología VPSA, para demandas sobre 100 kg/h.",
+   intro:"El OGV+ genera oxígeno a baja presión con soplador y extractor de caudal variable. Es 100 % exento de aceite y trae el secado integrado.",
+   tipos:["OGV+ VPSA"] },
+ { slug:"filtros-de-oxigeno", g:3, n:"Filtros de oxígeno PDp+ O₂ 3-670",
+   c:"Filtración de partículas de hasta 0,01 micras.",
+   intro:"Los filtros PDp+ O₂ protegen la calidad y la seguridad de tu producción de oxígeno.",
+   tipos:["PDp+ O₂ 3-670","PDp+ O₂ MS"] },
 ];
 
 const serviciosAC = [
@@ -95,6 +153,20 @@ const FICHA = {
  'tratamiento-de-condensados': [['Drenaje IWD','Electrónico, sin pérdida de aire'],['Separador OSC','Para condensado con aceite'],['Aceite a la salida (OSC)','Máximo 10 ppm']],
  'estanques-de-aire': [['Formato','Vertical (LV) u horizontal (LH)'],['Capacidad','Hasta 3 m³'],['Construcción','Recipiente galvanizado'],['Incluye','Válvula de seguridad y manómetro']],
  'enfriadoras': [['TCX 4-90A','Aprox. 4 a 90 kW de refrigeración'],['TCX','Condensador por aire y módulo hidráulico integrado'],['TCA 55-215','55 a 228 kW de refrigeración'],['TCA','Free-cooling y preenfriamiento adiabático, según versión']],
+ "generador-nitrogeno-ngp-plus": [["Tecnología","PSA con tamiz molecular de carbono"],["Pureza","95 a 99,999 %"],["Caudal","2 a 2.870 Nm³/h"],["Presión","4 a 13 bar; hasta 300 bar con booster"],["Ahorro a carga parcial","Hasta 40 % adicional, según Atlas Copco"],["Control","Selección y alarma de pureza, y conectividad"]],
+ "generador-nitrogeno-ngp": [["Tecnología","PSA con tamiz molecular de carbono"],["Pureza","95 a 99,999 %"],["Caudal","2 a 2.650 Nm³/h"],["Instalación","Listo para usar con suministro de aire comprimido"],["Aplicaciones","Alimentos y bebidas, y tratamiento de metales, entre otras"]],
+ "generador-nitrogeno-ngps": [["Tecnología","PSA, adsorbedor de aluminio extruido"],["Pureza","95 a 99,999 %"],["Caudal","0,3 a 18,8 Nm³/h, según modelo y pureza"],["Huella","440 x 453 mm"],["Altura","738 a 1.843 mm"],["Peso","54 a 113 kg"]],
+ "generador-nitrogeno-ngm-plus": [["Tecnología","Membrana"],["Pureza","95 a 99,5 %"],["Caudal a 95 %","25 a 247 Nm³/h, según modelo"],["Calentador de aire","No requiere"],["Altura","2.090 mm"],["Peso","228 a 713 kg"]],
+ "generador-nitrogeno-ngms": [["Tecnología","Membrana"],["Pureza","95 a 99,5 %"],["Caudal","1,4 a 14 Nm³/h, según modelo y pureza"],["Dimensiones","560 x 285 x 1.150 mm"],["Peso","56 a 62 kg"],["Incluye","Filtración, manómetros y sensor de pureza"]],
+ "nitrogeno-corte-laser": [["LC N2","Generación de nitrógeno a alta presión, todo en uno"],["Presión LC N2","Hasta 300 bar"],["LC MIX","Mezclador de nitrógeno y oxígeno"],["LC GUARD","Panel de filtración de gas"],["Gases LC GUARD","Nitrógeno, oxígeno y mezcla"]],
+ "skid-nitrogeno-alta-presion": [["Compresor","GA con velocidad variable (VSD)"],["Generador","NGP+"],["Pureza","Hasta 99,999 %"],["Versión 40 bar","Nitrógeno bajo demanda"],["Versión 300 bar","Permite almacenar en cilindros"],["Incluye","Booster, secadores, filtros y depósitos"]],
+ "nitrogeno-alimentos-y-bebidas": [["FB N2","Alimentos y bebidas en general"],["BREW N2","Cervecerías"],["VIN N2","Bodegas y viñas"],["CR N2","Café"],["MAP N2","Envasado en atmósfera modificada"],["Norma","E941, Reglamento (UE) 231/2012"]],
+ "skid-nitrogeno-nph": [["Pureza","99,999 %"],["Compresor","GA con velocidad variable (VSD)"],["Generador","NGP+ con purificador NPH"],["Energía","Hasta 30 % menos, según Atlas Copco"],["Espacio","Cerca de 50 % menos que un sistema tradicional"],["Versiones","Baja y media presión, o 300 bar"]],
+ "purificador-nitrogeno-nph": [["Capacidad","20 a 400 Nm³/h"],["Pureza de entrada","99,9 %"],["Pureza de salida","99,999 %, y hasta 99,9999 %"],["Consumo de hidrógeno","0,002 Nm³ por Nm³ de nitrógeno"],["Aire de alimentación","40 % menos, según Atlas Copco"],["Altura","2.015 mm"]],
+ "generador-oxigeno-ogp-plus": [["Tecnología","PSA con tamiz molecular de zeolita"],["Pureza","90, 93 o 95 %"],["Caudal","2,5 a 32,9 Nm³/h, según modelo y pureza"],["De serie","Sensor de O₂, caudalímetro y regulador de presión"],["Altura","2.015 mm"],["Peso","318 a 1.298 kg"]],
+ "generador-oxigeno-ogp": [["Tecnología","PSA con tamiz molecular de zeolita"],["Pureza","90, 93 o 95 %"],["Caudal","Desde 1,6 Nm³/h, según modelo y pureza"],["De serie","Analizador de oxígeno"],["Servicio","Continuo; se puede combinar con cilindros"],["Aplicaciones","Aguas residuales, ozono, acuicultura, vidrio y biogás"]],
+ "generador-oxigeno-ogv-plus": [["Tecnología","VPSA, dos columnas de adsorción"],["Demanda","Sobre 100 kg/h de oxígeno"],["Aceite","100 % exento"],["Secado","Capa de secado integrada"],["Caudal","Variable, con soplador y extractor"],["Aplicaciones","Acuicultura, celulosa y papel, aguas, minería de oro y plata, y biogás"]],
+ "filtros-de-oxigeno": [["Retención","Partículas de hasta 0,01 micras"],["Capacidad","10 a 2.425 Nm³/h, según modelo"],["Calidad","Clase 1 en polvo, ISO 8573-1:2010"],["Limpieza","Apto para servicio de oxígeno"],["Versión MS","Filtración estéril y antibacteriana"]],
 };
 
 // [situación del cliente, qué ofrece el equipo según el fabricante]
@@ -108,6 +180,20 @@ const DOLORES = {
  'tratamiento-de-condensados': [['El condensado con aceite puede llegar al desagüe.','El separador OSC retira el aceite antes del vertido.'],['Debes cumplir la normativa ambiental local.','La separación de aceite y agua ayuda a cumplirla.'],['Se pierde aire comprimido al drenar.','El IWD descarga solo al llegar a un nivel definido, sin pérdida de aire.']],
  'estanques-de-aire': [['La presión varía con los cambios de demanda.','El depósito compensa esas fluctuaciones.'],['El compresor arranca y cicla en exceso.','El depósito reduce los ciclos y los arranques frecuentes.'],['Hay peaks de consumo de corta duración.','El aire almacenado ayuda a cubrirlos.']],
  'enfriadoras': [['Tu proceso necesita agua refrigerada.','La gama TCX cubre de aprox. 4 a 90 kW y la TCA de 55 a 228 kW.'],['Falta espacio dentro de la planta.','La serie TCX admite instalación interior o exterior.'],['Quieres aprovechar el frío exterior.','La serie TCA ofrece versiones con free-cooling.']],
+ "generador-nitrogeno-ngp-plus": [["Dependes de entregas de nitrógeno.","El NGP+ lo genera en el lugar, con un caudal de hasta 2.870 Nm³/h desde un solo equipo."],["Tu consumo de nitrógeno varía.","El equipo adapta su consumo de aire a la producción que necesitas."],["Tu aplicación no admite nitrógeno fuera de pureza.","Si la pureza baja del valor definido, el suministro se corta automáticamente."]],
+ "generador-nitrogeno-ngp": [["Una falta de nitrógeno detiene tu producción.","El NGP está listo para funcionar en todo momento."],["Pagas recarga, proceso y transporte de gas.","Al producirlo en tu planta, eliminas esos costos."],["Necesitas una pureza elevada.","El tamiz molecular de carbono permite llegar hasta 99,999 %."]],
+ "generador-nitrogeno-ngps": [["Usas pocos cilindros de nitrógeno.","El NGPs es rentable desde un cilindro por semana, según el fabricante."],["Tienes poco espacio en planta.","Todos los modelos ocupan una base de 440 x 453 mm."],["Se pierde aire cuando el equipo está en espera.","La función de economizador evita esas pérdidas."]],
+ "generador-nitrogeno-ngm-plus": [["La energía pesa en el costo del nitrógeno.","El NGM+ no usa calentador, lo que reduce los costos de operación."],["Buscas un equipo simple y robusto.","La membrana es una tecnología simple y confiable."],["Necesitas nitrógeno de hasta 99,5 %.","La gama ofrece diez tamaños, de 95 a 99,5 % de pureza."]],
+ "generador-nitrogeno-ngms": [["Necesitas poco nitrógeno en un punto específico.","El NGMs se instala en el punto de uso."],["No quieres una instalación compleja.","Es un paquete integrado, listo para conectar."],["Quieres poca mantención.","El equipo requiere un mantenimiento muy bajo, según el fabricante."]],
+ "nitrogeno-corte-laser": [["Los cilindros encarecen y frenan el corte.","El LC N2 genera nitrógeno a alta presión en tu planta."],["Cortas acero al carbono o aluminio.","El LC MIX mejora la velocidad y la calidad del borde."],["La contaminación puede dañar el cabezal.","El LC GUARD retira los contaminantes antes de que lleguen a la óptica."]],
+ "skid-nitrogeno-alta-presion": [["Dependes de cilindros de nitrógeno.","El skid produce y almacena tu propio nitrógeno."],["No quieres integrar equipos por separado.","Todos los componentes vienen probados para funcionar en conjunto."],["La demanda cambia durante el día.","El compresor VSD ajusta su régimen y su consumo a la demanda."]],
+ "nitrogeno-alimentos-y-bebidas": [["El oxígeno deteriora tu producto.","El nitrógeno protege la cerveza, el vino y el café en las etapas críticas."],["Tu proceso exige gas de calidad alimentaria.","El skid FB N2 cumple la norma E941 del Reglamento (UE) 231/2012."],["Ya tienes una red de aire comprimido.","El skid se conecta a ella con todos sus componentes armados y probados."]],
+ "skid-nitrogeno-nph": [["Necesitas alta pureza con menos energía.","La generación en dos etapas usa hasta 30 % menos de aire comprimido."],["Tienes poco espacio.","El skid suele ocupar la mitad que un sistema sin purificador."],["Cortas con láser, sueldas o haces tratamiento térmico.","El skid está pensado para esas aplicaciones de alto caudal."]],
+ "purificador-nitrogeno-nph": [["Tu generador no da abasto.","El NPH puede aumentar, e incluso duplicar, la producción de tu sistema actual."],["Necesitas una pureza muy alta.","Garantiza 99,999 % y puede llegar a 99,9999 %."],["Tu suministro eléctrico es limitado.","La generación en dos etapas requiere 40 % menos de aire comprimido."]],
+ "generador-oxigeno-ogp-plus": [["Dependes de cilindros de oxígeno.","El OGP+ lo genera en el lugar."],["Tu proceso necesita una pureza definida.","Seleccionas la pureza en el controlador y recibes alertas si cambia."],["Tienes poco espacio.","Las torres de aluminio extruido reducen su tamaño."]],
+ "generador-oxigeno-ogp": [["Una falla de suministro detiene tu operación.","El OGP entrega oxígeno de forma continua en el lugar."],["Tratas aguas residuales o produces ozono.","El OGP se usa en esas aplicaciones."],["Quieres controlar la pureza en todo momento.","El analizador de oxígeno mide la pureza de forma continua."]],
+ "generador-oxigeno-ogv-plus": [["Tu consumo de oxígeno es alto.","El OGV+ está pensado para demandas sobre 100 kg/h."],["La demanda sube y baja.","El caudal variable mantiene bajo el consumo, también a carga reducida."],["El aceite y el oxígeno son una combinación peligrosa.","El OGV+ usa tecnología 100 % exenta de aceite."]],
+ "filtros-de-oxigeno": [["El polvo puede llegar a tu línea de oxígeno.","El filtro retiene partículas de hasta 0,01 micras."],["Los componentes combustibles son un riesgo con oxígeno.","El PDp+ O₂ se fabrica sin ellos."],["Tu aplicación es médica o de alimentos.","La versión MS ofrece filtración estéril y se puede esterilizar con vapor."]],
  'repuestos-y-lubricantes': [['Una pieza que falta deja la mantención incompleta.','El kit de servicio reúne las piezas bajo un solo número de parte.'],['Quieres conservar el rendimiento del equipo.','Los repuestos originales mantienen la integridad y el rendimiento del compresor.'],['Las detenciones no planificadas frenan la producción.','Según Atlas Copco, el kit de servicio ayuda a evitarlas.']],
  'redes-de-aire-airnet': [['La corrosión y las pérdidas de presión afectan la red.','El aluminio resiste la corrosión y su interior liso reduce las pérdidas.'],['Necesitas ampliar la red sin frenar la operación.','El sistema modular permite modificar o ampliar la red sin afectar la operación.'],['La caída de presión encarece el consumo.','Según Atlas Copco, 1 bar de caída aumenta 7 % el consumo de energía.']],
  'optimizacion-y-sensores': [['Cada compresor regula su presión por separado.','Un controlador central los coordina y estabiliza el sistema.'],['La energía del aire comprimido pesa en tus costos.','El controlador Optimizer 4.0 está pensado para reducirlos.']],
@@ -115,25 +201,4 @@ const DOLORES = {
  'repuestos-edmac-uni': [['Tienes compresores de otras marcas.','UNI ofrece repuestos, kits y lubricantes para equipos de terceros.'],['Te preocupa la calidad del repuesto alternativo.','La gama UNI está diseñada para cumplir o superar las especificaciones originales.']],
 };
 
-// Enlace directo a la sección de Atlas Copco (manual de distribuidores, págs. 4 y 15). Enlace de texto, no botón.
-const CL = 'https://www.atlascopco.com/es-cl/compressors/';
-const ENLACE = {
- 'compresores': CL+'products',
- 'compresores-de-tornillo': CL+'products/air-compressor/rotary-screw-compressor',
- 'compresores-de-piston': CL+'products/air-compressor/piston-compressor',
- 'compresores-exentos-de-aceite': CL+'products/air-compressor/oil-free-air-compressors',
- 'sopladores-lobulares': CL+'products/air-blowers/lobe-blowers-zl',
- 'secadores': CL+'products/air-dryers',
- 'filtros': CL+'products/air-filters',
- 'tratamiento-de-condensados': CL+'products/condensate-treatment',
- 'estanques-de-aire': CL+'products',
- 'enfriadoras': CL+'products/industrial-water-cooling-systems',
- 'repuestos-y-lubricantes': CL+'service/parts',
- 'reparacion-y-componentes': CL+'service',
- 'redes-de-aire-airnet': CL+'service/parts/airnet-piping',
- 'optimizacion-y-sensores': CL+'service/efficiency/compressor-control-system',
- 'recuperacion-de-energia': CL+'products/energy-conversion/energy-recovery-systems',
- 'repuestos-edmac-uni': CL+'service/parts',
-};
-
-module.exports = { ENLACE, grupos, lineas, serviciosAC, REMOTA, FICHA, DOLORES };
+module.exports = { grupos, lineas, serviciosAC, REMOTA, FICHA, DOLORES };

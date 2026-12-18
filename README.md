@@ -4,7 +4,7 @@ Sitio estático. La carpeta publicada es `docs/`; el contenido se edita en `fuen
 
     node fuente/build.js
 
-- `fuente/datos.js`: empresa, servicios, soluciones, casos, noticias, clientes y marcas
+- `fuente/datos.js`: empresa, líneas de negocio, pilares, alianzas, servicios, especialidades, casos, noticias, clientes y marcas
 - `fuente/build.js`: plantillas de página, SEO y datos estructurados
 - `fuente/styles.css`, `fuente/main.js` y `fuente/fx.js`: diseño, interacciones y animación
 - `fuente/iconos/`: iconos Lucide (licencia ISC), incrustados en el HTML
@@ -16,13 +16,14 @@ GitHub Pages: Settings → Pages → rama `main`, carpeta `/docs`.
 Las páginas llevan `noindex` mientras sean prototipo. El panel y los formularios guardan en el navegador (demo).
 
 ## Atlas Copco: alcance y fotografías
-- Productos y servicios: SOLO los del acuerdo de distribución (recibido 14-12-2026). Se editan en `fuente/atlas.js`.
+- Productos y servicios: solo los autorizados para EGA. Se editan en `fuente/atlas.js`.
+- Logo oficial de distribuidor autorizado en español: `fuente/assets/marca-atlas/`. No modificarlo ni recortar su margen.
+- El sitio no enlaza a atlascopco.com: la información y la cotización quedan en EGA.
 - Fotos de la galería oficial (https://www.photos-videos.atlascopco.com), con crédito «Fotografía: Atlas Copco».
   - Locales: `fuente/assets/atlas/<slug>.webp` y `fuente/assets/img/ac-*.webp`.
   - Enlazadas al servidor de Atlas: `REMOTA` en `fuente/atlas.js` (requieren internet). Para el sitio final conviene guardarlas como archivo local y quitar la entrada.
 - Archivos antiguos en `assets/atlas` o `img/ac-*` que ya no se usan no se copian a `docs/`; se pueden borrar.
-- Pendiente: sello oficial de distribuidor (pedirlo a Atlas Copco).
 
 ## Para el tema WordPress
-- Los servicios ahora viven en `/soluciones/`. En la publicación, redirigir (301) las direcciones antiguas de egaservice.cl.
+- Estructura: `/soluciones/` (cuatro líneas de negocio), `/compresores/` (Soluciones Atlas Copco; la dirección no puede llevar el nombre de la marca), `/experiencia/`, `/nosotros/`, `/noticias/` y `/contacto/`. En la publicación, redirigir (301) las direcciones antiguas de egaservice.cl.
 - Al publicar, quitar `noindex` y quitar el botón «Estilo» (solo sirve para el prototipo).

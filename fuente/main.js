@@ -175,7 +175,7 @@
     }));
     const seo = $('[data-seo]'), I = window.INDICE || [], edits = store.get('ega_seo', {});
     const serp = () => { const p = I[seo.u.value]; $('.serp cite').textContent = p.url; $('.serp h2').textContent = seo.t.value; $('.serp p').textContent = seo.d.value; $('[data-c=t]').textContent = `${seo.t.value.length} de 60 caracteres recomendados`; $('[data-c=d]').textContent = `${seo.d.value.length} de 155 caracteres recomendados`; };
-    const cargar = () => { const p = I[seo.u.value], e = edits[p.u] || {}; seo.t.value = e.t || (p.t + ' | EGA Service').slice(0, 70); seo.d.value = e.d || p.d; serp(); };
+    const cargar = () => { const p = I[seo.u.value], e = edits[p.u] || {}; seo.t.value = e.t || (p.t + ' | EGAService SpA').slice(0, 70); seo.d.value = e.d || p.d; serp(); };
     seo.u.addEventListener('change', cargar);
     seo.addEventListener('input', e => { if (e.target === seo.u) return; edits[I[seo.u.value].u] = { t: seo.t.value, d: seo.d.value }; store.set('ega_seo', edits); serp(); });
     seo.addEventListener('submit', e => e.preventDefault());
