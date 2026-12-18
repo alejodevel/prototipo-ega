@@ -46,6 +46,7 @@ const dist = (r, cls = '', link = false) => `<${link ? `a href="${r}compresores.
 // Líneas de negocio: dirección y a cuál pertenece cada servicio o especialidad
 const urlNeg = n => n.slug === 'compresores' ? 'compresores.html' : `soluciones/${n.slug}.html`;
 const ATLAS = negocios[0];
+const urlGr = (n, g) => g[0].endsWith('.html') ? g[0] : `${urlNeg(n)}#${g[0]}`;
 const negDe = slug => negocios.find(n => n.sv.includes(slug) || n.un.includes(slug));
 const migaNeg = n => [['Soluciones', 'soluciones.html'], [n.n, urlNeg(n)]];
 const REPUESTOS = 'Repuestos y servicio de compresores';
@@ -58,12 +59,8 @@ const cardAC = (r, x, base = 'compresores/') => { const f = fotoAC(x.slug); retu
 /* ---------- navegación ---------- */
 function header(r, act) {
   const a = (h, t, k) => `<a href="${r}${h}"${act === k ? ' aria-current="page"' : ''}>${t}</a>`;
-  const col = (icono, t, href, items) => `<div><p>${ic(icono)}${href ? `<a href="${r}${href}">${t}</a>` : t}</p>${items.map(([h, n]) => `<a href="${r}${h}">${n}</a>`).join('')}</div>`;
-  const ln = x => [`soluciones/${x.slug}.html`, x.n];
-  const deNeg = n => n === ATLAS ? [...AC.filter(x => x.g < 2).map(x => [`compresores/${x.slug}.html`, x.n]), ['compresores.html#grupo-3', 'Generadores de nitrógeno'], ['compresores.html#grupo-4', 'Generadores de oxígeno'], ['compresores/redes-de-aire-airnet.html', 'Redes de aire AIRnet'], ['compresores/servicios.html', 'Repuestos y servicio']]
-    : n.slug.startsWith('contratos') ? [[urlNeg(n) + '#tipos', 'Tipos de contrato'], [urlNeg(n) + '#niveles', 'Niveles de servicio'], ...n.sv.map(s => ln(servicios.find(y => y.slug === s)))]
-    : [...n.sv.map(s => ln(servicios.find(y => y.slug === s))), ...n.un.map(u => ln(unidades.find(y => y.slug === u)))];
-  const mega = `<div class="mega"><div class="wrap mega__in">${negocios.map(n => col(n.i, n.n, urlNeg(n), deNeg(n))).join('')}</div></div>`;
+  const deNeg = n => n.gr.map(g => [urlGr(n, g), g[2], g[3]]);
+  const mega = `<div class="mega"><div class="wrap mega__in">${negocios.map(n => `<div><p>${ic(n.i)}<a href="${r}${urlNeg(n)}">${n.n}</a></p><ul>${deNeg(n).map(([h, t, d]) => `<li><a href="${r}${h}"><strong>${t}</strong><span>${d}</span></a></li>`).join('')}</ul></div>`).join('')}</div><div class="wrap mega__pie"><a href="${r}soluciones.html">Ver todas las soluciones</a></div></div>`;
   return `<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="hd"><div class="wrap hd__in">
  <a class="hd__logo" href="${r}index.html" aria-label="EGAService SpA, inicio"><img src="${r}assets/logo/ega-compacto-color.svg" alt="EGAService SpA" width="190" height="81"></a>
@@ -183,7 +180,7 @@ const cardCaso = (r, c) => card(r, `casos/${c.slug}.html`, c.f, c.n, c.r, c.s);
 const cardNota = (r, n) => card(r, `noticias/${n.slug}.html`, n.f, n.t, n.r, `${n.cat} · ${fechaTxt(n.fecha)}`);
 const faqHtml = f => `<div class="faq">${f.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqLd = f => ({ '@type': 'FAQPage', mainEntity: f.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
-const listaNeg = (r, n) => `<div class="serv" data-anim="hijos">${n.sv.map(k => servicios.find(s => s.slug === k)).map(x => `<a href="${r}soluciones/${x.slug}.html">${ic(ICS[x.slug])}<strong>${x.n}</strong><span>${x.c}</span></a>`).join('')}</div>`;
+const listaNeg = (r, n, sv = n.sv) => `<div class="serv" data-anim="hijos">${sv.map(k => servicios.find(s => s.slug === k)).map(x => `<a href="${r}soluciones/${x.slug}.html">${ic(ICS[x.slug])}<strong>${x.n}</strong><span>${x.c}</span></a>`).join('')}</div>`;
 const negCard = (r, n) => `<article class="area neg"><a class="area__f" href="${r}${urlNeg(n)}">${img(r, n.f, n.alt, { sizes: '(max-width:700px) 92vw, 400px', pos: n.p })}<h3>${ic(n.i)}<span>${n.n}</span></h3></a><div><p>${n.c}</p><ul>${n.puntos.map(x => `<li>${x}</li>`).join('')}</ul><a class="card__go" href="${r}${urlNeg(n)}" aria-label="Ver ${n.n}">Ver la línea</a></div></article>`;
 const pilaresHtml = () => `<ul class="pilares" data-anim="hijos">${pilares.map(p => `<li>${ic(p[0])}<h3>${p[1]}</h3><p>${p[2]}</p></li>`).join('')}</ul>`;
 // Alianzas formales, separadas de la capacidad multimarca
@@ -336,6 +333,8 @@ ${cta(r)}`
 /* ---------- SOLUCIONES: fichas ---------- */
 const areaDe = slug => ({ 'calibracion-y-contrastacion': 'Calibración', capacitacion: 'Capacitación' })[slug] || negDe(slug).n;
 /* ---------- SOLUCIONES ---------- */
+// Cada servicio y especialidad de una línea debe estar en uno de sus grupos
+negocios.filter(n => n.gr[0][4]).forEach(n => { const a = n.gr.flatMap(g => g[4]), b = n.gr.map(g => g[5]).filter(Boolean); if (n.sv.some(x => !a.includes(x)) || n.un.some(x => !b.includes(x))) throw new Error('Falta en grupos: ' + n.slug); n.un.forEach(k => { const l = n.gr.filter(g => g[5] === k); if (unidades.find(u => u.slug === k).lineas.some(x => !l.some(g => !g[6] || g[6].includes(x.slug)))) throw new Error('Falta especialidad: ' + k); }); });
 page({
   file: 'soluciones.html', act: 'soluciones', image: 'canerias',
   title: 'Soluciones industriales y líneas de negocio | EGAService SpA',
@@ -343,30 +342,32 @@ page({
   crumbs: [['Soluciones']],
   ld: [{ '@type': 'ItemList', name: 'Soluciones de EGAService SpA', itemListElement: negocios.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.n, url: E.dominio + '/' + urlNeg(x).replace('.html', '/') })) }],
   body: r => `${cabeza(r, { t: 'Soluciones', p: 'Cuatro líneas de negocio para acompañar tus activos durante todo su ciclo de vida.', f: 'canerias', c: [['Soluciones']], acts: btn('#cotizar', 'Cotizar', 'btn--hi') })}
-<nav class="saltos" aria-label="Líneas de negocio"><div class="wrap">${negocios.map(n => `<a href="#${n.slug}">${ic(n.i)}${n.n}</a>`).join('')}</div></nav>
-${negocios.map((n, i) => `<section class="sec${i % 2 ? ' sec--tint' : ''}" id="${n.slug}"><div class="wrap"><div class="sh"><h2>${n.n}</h2><p>${n.c}</p>${btn(r + urlNeg(n), 'Ver la línea', 'btn--ghost')}</div>
- ${n === ATLAS ? equiposHtml(r) + '<h3 class="sub">Redes, repuestos y servicio</h3>' + postventaHtml(r) : n.slug.startsWith('contratos') ? tiposHtml() + `<h3 class="sub">Planes de soporte en línea</h3>${planesHtml(r)}<h3 class="sub">Servicios relacionados</h3>` + listaNeg(r, n) : listaNeg(r, n) + n.un.map(k => unidades.find(u => u.slug === k)).map(u => `<h3 class="sub">${u.largo}</h3><ul class="chips">${u.lineas.map(l => `<li><a href="${r}soluciones/${l.slug}.html">${ic(ICS[l.slug])}${l.n}</a></li>`).join('')}</ul>`).join('')}</div></section>`).join('')}
-${franjaCot(r, 'Consulta general', '¿No sabes por dónde partir?', 'Describe el problema y nuestro equipo técnico te orienta.', 'Hola EGAService SpA, necesito orientación.')}`
+${negocios.map((n, i) => `<section class="sec lin${i % 2 ? ' sec--tint lin--inv' : ''}" id="${n.slug}"><div class="wrap lin__in">
+ <a class="lin__f" href="${r}${urlNeg(n)}" aria-label="Ver ${n.n}">${img(r, n.f, n.alt, { sizes: '(max-width:900px) 92vw, 500px', pos: n.p })}${n === ATLAS ? `<img class="lin__ac" src="${r}assets/marca-atlas/distribuidor-bandera.webp" alt="Atlas Copco, distribuidor autorizado" width="640" height="490"><small class="credito">Fotografía: Atlas Copco</small>` : ''}</a>
+ <div><h2>${n.n}</h2><p class="lead">${n.c}</p>
+ <ul class="lin__g">${n.gr.map(g => `<li><a href="${r}${urlGr(n, g)}">${ic(g[1])}<span><strong>${g[2]}</strong>${g[3]}</span></a></li>`).join('')}</ul>
+ ${btn(r + urlNeg(n), 'Ver la línea completa')}</div></div></section>`).join('')}
+${franjaCot(r, 'Consulta general', '¿No sabes por dónde partir?', 'Describe el problema y nuestro equipo técnico te orienta.', 'Hola EGAService SpA, necesito orientación.').replace('sec sec--tint', 'sec')}`
 });
 
 /* ---------- LÍNEAS DE NEGOCIO (Atlas Copco tiene su propia plantilla) ---------- */
 negocios.slice(1).forEach(n => {
-  const c = [['Soluciones', 'soluciones.html'], [n.n]], un = n.un.map(k => unidades.find(u => u.slug === k)), cs = n.casos.map(k => casos.find(x => x.slug === k)), ing = n.slug === 'ingenieria-y-proyectos', con = n.slug.startsWith('contratos');
+  const c = [['Soluciones', 'soluciones.html'], [n.n]], gr = n.gr.map(g => ({ g, u: unidades.find(u => u.slug === g[5]) })), cs = n.casos.map(k => casos.find(x => x.slug === k)), ing = n.slug === 'ingenieria-y-proyectos', con = n.slug.startsWith('contratos');
   page({
     file: urlNeg(n), act: 'soluciones', image: n.f, title: titulo(n.seo), desc: descr(n.c), crumbs: c,
     ld: [{ '@type': 'Service', name: n.n, description: n.intro, provider: { '@id': E.dominio + '/#org' }, areaServed: 'Chile', hasOfferCatalog: { '@type': 'OfferCatalog', name: n.n, itemListElement: n.sv.map(k => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: servicios.find(s => s.slug === k).n } })) } }],
     body: r => `${cabeza(r, { t: n.n, p: n.c, f: n.f, c, acts: btn('#cotizar', 'Solicitar cotización', 'btn--hi') + btnWsp('Consultar por WhatsApp', `Hola EGAService SpA, quiero consultar por ${n.n}.`, 'btn--onfoto') })}
-<nav class="saltos" aria-label="En esta página"><div class="wrap">${con ? `<a href="#tipos">${ic('file-check')}Tipos de contrato</a><a href="#niveles">${ic('gauge')}Niveles</a><a href="#planes">${ic('headset')}Planes de soporte</a>` : `<a href="#alcances">${ic('check')}Alcances</a>`}<a href="#servicios">${ic(n.i)}${cs.length ? 'Servicios' : 'Servicios relacionados'}</a>${un.map(u => `<a href="#${u.slug}">${ic(ICS[u.slug])}${u.n}</a>`).join('')}${cs.length ? `<a href="#casos">${ic('factory')}Casos de éxito</a>` : ''}</div></nav>
+<nav class="saltos" aria-label="En esta página"><div class="wrap">${con ? `<a href="#tipos">${ic('file-check')}Tipos de contrato</a><a href="#niveles">${ic('gauge')}Niveles</a><a href="#planes">${ic('headset')}Planes de soporte</a>` : gr.map(({ g }) => `<a href="#${g[0]}">${ic(g[1])}${g[2]}</a>`).join('')}${con ? `<a href="#servicios">${ic(n.i)}Servicios relacionados</a>` : ''}${cs.length ? `<a href="#casos">${ic('factory')}Casos de éxito</a>` : ''}</div></nav>
 <section class="sec" id="alcances"><div class="wrap split split--top"><div class="split__t"><i class="badge badge--xl">${ic(n.i)}</i><h2>Alcances</h2><p class="lead">${n.intro}</p></div><div data-anim="hijos-en">${tiles(n.inc)}</div></div></section>
 ${con ? `<section class="sec sec--tint" id="tipos"><div class="wrap"><div class="sh"><h2>Tipos de contrato</h2><p>Por separado o combinados, según lo que necesita tu planta.</p></div>${tiposHtml()}</div></section>
 <section class="sec" id="niveles"><div class="wrap"><div class="sh"><h2>Niveles de servicio</h2><p>Qué contratos incluye cada nivel.</p></div>${nivelesHtml()}</div></section>
 <section class="sec sec--tint" id="planes"><div class="wrap"><div class="sh"><h2>Planes de soporte en línea</h2>${btn(r + 'soluciones/soporte-24-7.html', 'Ver el soporte 24/7', 'btn--ghost')}</div>${planesHtml(r)}</div></section>` : ''}
-<section class="sec${con ? '' : ' sec--tint'}" id="servicios"><div class="wrap"><div class="sh"><h2>${cs.length ? 'Servicios de esta línea' : 'Servicios que puedes incluir'}</h2></div>${listaNeg(r, n)}</div></section>
-${un.map((u, i) => `<section class="sec${i % 2 ? ' sec--tint' : ''}" id="${u.slug}"><div class="wrap"><div class="sh"><h2>${u.largo}</h2><p>${u.c}</p>${btn(r + `soluciones/${u.slug}.html`, 'Ver la especialidad', 'btn--ghost')}</div><div class="grid3 rail" data-anim="hijos">${u.lineas.map(l => cardLinea(r, l)).join('')}</div></div></section>`).join('')}
+${con ? `<section class="sec" id="servicios"><div class="wrap"><div class="sh"><h2>Servicios que puedes incluir</h2></div>${listaNeg(r, n)}</div></section>`
+  : gr.map(({ g, u }, i) => `<section class="sec${i % 2 ? '' : ' sec--tint'}" id="${g[0]}"><div class="wrap"><div class="sh"><h2>${g[2]}</h2><p>${g[3]}</p>${u ? btn(r + `soluciones/${u.slug}.html`, 'Ver la especialidad', 'btn--ghost') : ''}</div>${listaNeg(r, n, g[4])}${u ? `<h3 class="sub">Especialidades</h3><div class="grid3 rail" data-anim="hijos">${u.lineas.filter(l => !g[6] || g[6].includes(l.slug)).map(l => cardLinea(r, l)).join('')}</div>` : ''}</div></section>`).join('')}
 ${ing ? `<section class="sec sec--dark senal"><div class="wrap"><div class="sh"><h2>Del sensor al reporte, con un solo equipo</h2><p>Sigue la señal de tu proceso y mira qué hacemos en cada etapa.</p></div>${cadenaHtml(r)}</div></section>
 <section class="sec"><div class="wrap"><div class="sh"><h2>Así migramos tu sistema de control</h2></div>${pasosHtml()}</div></section>` : ''}
-${cs.length ? `<section class="sec${un.length % 2 || ing ? ' sec--tint' : ''}" id="casos"><div class="wrap"><div class="sh"><h2>Casos de éxito</h2>${btn(r + 'experiencia.html', 'Ver toda la experiencia', 'btn--ghost')}</div><div class="grid3 rail">${cs.map(k => cardCaso(r, k)).join('')}</div></div></section>` : ''}
-${franjaCot(r, n.n, 'Cuéntanos tu caso', 'Indica planta, equipos o sistema involucrado y plazo esperado.', 'Hola EGAService SpA, quiero consultar por ' + n.n + '.').replace('sec sec--tint', con ? 'sec sec--tint' : 'sec')}`
+${cs.length ? `<section class="sec${ing ? ' sec--tint' : ''}" id="casos"><div class="wrap"><div class="sh"><h2>Casos de éxito</h2>${btn(r + 'experiencia.html', 'Ver toda la experiencia', 'btn--ghost')}</div><div class="grid3 rail">${cs.map(k => cardCaso(r, k)).join('')}</div></div></section>` : ''}
+${franjaCot(r, n.n, 'Cuéntanos tu caso', 'Indica planta, equipos o sistema involucrado y plazo esperado.', 'Hola EGAService SpA, quiero consultar por ' + n.n + '.').replace('sec sec--tint', ing ? 'sec' : 'sec sec--tint')}`
   });
 });
 unidades.forEach(u => {

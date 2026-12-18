@@ -268,17 +268,30 @@ const certificaciones = [
 ];
 
 // Las cuatro líneas de negocio (correo de EGA, diciembre 2026). Ordenan el menú, la portada y las rutas.
+// gr: grupos de la línea [ancla, icono, nombre, resumen, servicios, especialidad, líneas de la especialidad]. Nombres del correo del cliente; arman el menú, soluciones.html y las secciones de cada línea
 // sv: servicios · un: especialidades técnicas (unidades) · casos: casos que se muestran en la línea
 const negocios = [
  { slug:'compresores', n:'Soluciones Atlas Copco', s:'Atlas Copco', i:'wind', f:'ac-sala', m:'ac-sala-m', p:'50% 60%', pm:'60% 40%', alt:'Compresores de aire Atlas Copco en una sala de compresores',
    t:'Equipos, repuestos y servicio', c:'Equipos, tratamiento de aire comprimido, generación de gases, redes AIRnet, repuestos y servicios.',
-   puntos:['Compresores y sopladores','Tratamiento de aire comprimido','Generación de gases','Redes de aire AIRnet','Repuestos y servicio'], sv:[], un:[], casos:[] },
+   puntos:['Compresores y sopladores','Tratamiento de aire comprimido','Generación de gases','Redes de aire AIRnet','Repuestos y servicio'],
+   gr:[
+     ['grupo-1','wind','Equipos','Compresores de tornillo, pistón y exentos de aceite, y sopladores.'],
+     ['grupo-2','snowflake','Tratamiento de aire comprimido','Secadores, filtros, drenajes, estanques y chillers.'],
+     ['grupo-3','atom','Generación de gases','Generadores de nitrógeno y de oxígeno.'],
+     ['compresores/redes-de-aire-airnet.html','network','Redes AIRnet','Cañerías de aluminio para distribuir aire comprimido.'],
+     ['postventa','wrench','Repuestos y servicios','Repuestos, reparación, optimización y energía.']],
+   sv:[], un:[], casos:[] },
  { slug:'ingenieria-y-proyectos', n:'Ingeniería y proyectos', s:'Ingeniería y proyectos', i:'drafting-compass', f:'sala-control', m:'oleoducto-hmi', p:'50% 60%', pm:'60% 30%', alt:'Sala de control industrial con sistema SCADA',
    t:'Proyectos llave en mano', c:'Proyectos llave en mano, desde la ingeniería hasta la puesta en marcha.',
    seo:'Ingeniería y proyectos de automatización industrial',
    intro:'Desarrollamos proyectos completos de automatización, control y electricidad. Un mismo equipo se hace cargo de la ingeniería, el suministro, la integración en taller, el montaje y la puesta en marcha.',
    puntos:['Proyectos llave en mano','Automatización y control','SCADA, históricos y reportes','Sistemas eléctricos y tableros','Redes industriales y digitalización'],
    inc:['Administración del proyecto','Ingeniería básica y de detalle','Suministro de equipos y materiales','Integración de tableros en taller propio','Montaje electromecánico','Pruebas FAT, CAT y SAT','Comisionamiento y puesta en marcha','Capacitación y documentación as built'],
+   gr:[
+     ['proyectos','rocket','Proyectos llave en mano','Desde la ingeniería hasta la puesta en marcha.',['proyectos-llave-en-mano','ingenieria-de-detalle','montaje-electromecanico']],
+     ['control-y-scada','monitor','Automatización y SCADA','PLC, HMI, SCADA y monitoreo de condiciones.',['sistemas-de-control','scada-y-hmi'],'control-y-scada',['plc-y-hmi','scada-e-historicos','monitoreo-de-condiciones']],
+     ['sistemas-electricos','zap','Sistemas eléctricos','Tableros, UPS, variadores y SCADA eléctrico.',['integracion-de-tableros'],'sistemas-electricos'],
+     ['digitalizacion','send','Redes industriales y digitalización','Comunicaciones, telemetría y reportes automáticos.',['reportes-con-dream-report','tecnologia-e-innovacion'],'control-y-scada',['redes-industriales','reportabilidad-dga','comunicacion-remota']]],
    sv:['proyectos-llave-en-mano','ingenieria-de-detalle','integracion-de-tableros','montaje-electromecanico','sistemas-de-control','scada-y-hmi','reportes-con-dream-report','tecnologia-e-innovacion'], un:['control-y-scada','sistemas-electricos'],
    casos:['oleoducto-trasandino','modernizacion-codelco','monitoreo-cmpc','comunicacion-remota-starlink','reportabilidad-dga','scada-trasnacional','pilas-de-lixiviacion','ingenieria-suministro-y-montaje'] },
  { slug:'servicios-especializados', n:'Servicios especializados', s:'Servicios especializados', i:'wrench', f:'terreno-caudal', m:'calibracion-terreno', p:'60% 30%', pm:'60% 30%', alt:'Técnico de EGAService SpA revisando instrumentos en una planta',
@@ -287,6 +300,10 @@ const negocios = [
    intro:'Atendemos en terreno tus instrumentos, sistemas de control, redes y SCADA, con soporte para equipos de distintos fabricantes.',
    puntos:['Diagnóstico y asistencia en terreno','Mantenimiento preventivo y correctivo','Calibración con certificado','Instrumentación industrial','Auditorías y capacitación'],
    inc:['Diagnóstico de fallas y comunicaciones','Mantenimiento preventivo','Mantenimiento correctivo','Calibración y contrastación con certificado','Auditoría de redes y sistemas de control','Soporte técnico multimarca'],
+   gr:[
+     ['mantenimiento','wrench','Diagnóstico y mantenimiento','Preventivo, correctivo y auditorías de redes y control.',['mantenimiento-y-servicio-tecnico','auditorias-de-redes-y-control']],
+     ['instrumentacion','gauge','Calibración e instrumentación','Flujo, nivel, presión, temperatura y gases.',['calibracion-y-contrastacion','instrumentacion-industrial'],'instrumentacion'],
+     ['soporte','headset','Soporte técnico multimarca','Puesta en marcha de variadores y capacitación.',['puesta-en-marcha-de-variadores','capacitacion']]],
    sv:['mantenimiento-y-servicio-tecnico','calibracion-y-contrastacion','instrumentacion-industrial','puesta-en-marcha-de-variadores','auditorias-de-redes-y-control','capacitacion'], un:['instrumentacion'],
    casos:['instrumentacion-wireless-hart','radares-aeropuerto-santiago','flujometros-coriolis','toma-de-muestra-de-crudo'] },
  { slug:'contratos-de-mantenimiento-y-soporte', n:'Contratos de mantenimiento y soporte', s:'Contratos y soporte', i:'file-check', f:'oleoducto-sala', m:'tecnico-notebook', p:'40% 50%', pm:'50% 30%', alt:'Gabinetes de control del Oleoducto Trasandino',
@@ -295,6 +312,11 @@ const negocios = [
    intro:'Puedes tomar cada contrato por separado o combinarlos a la medida de tu planta. Hacemos un levantamiento, nos coordinamos contigo y cotizamos el nivel de servicio que necesitas.',
    puntos:['Mantenimiento preventivo y correctivo','Auditorías y visitas a planta','Atención de emergencias','Soporte en línea 24/7','Gestión del ciclo de vida'],
    inc:['Acompañamiento permanente','Mantenimiento programado','Gestión del ciclo de vida de los activos','Especialistas certificados en fábrica','Contratos por separado o combinados','Levantamiento previo en tu planta'],
+   gr:[
+     ['planes','headset','Acompañamiento permanente','Planes de soporte EGASoft, EGAPlus y EGAPremier.'],
+     ['tipos','clipboard-check','Mantenimiento programado','Contratos preventivos, auditorías y visitas a planta.'],
+     ['soluciones/ciclo-de-vida-de-activos.html','refresh-cw','Gestión del ciclo de vida','Análisis de obsolescencia y plan de reemplazo.'],
+     ['niveles','gauge','Niveles de servicio','De Light a Premier, qué incluye cada uno.']],
    sv:['soporte-24-7','ciclo-de-vida-de-activos','mantenimiento-y-servicio-tecnico','calibracion-y-contrastacion','auditorias-de-redes-y-control','capacitacion'], un:[], casos:[] },
 ];
 
